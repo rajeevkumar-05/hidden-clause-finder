@@ -1,0 +1,109 @@
+{
+  "extractor": "ollama",
+  "model": "qwen3:8b",
+  "clause_precision": 0.794,
+  "clause_recall": 0.871,
+  "missed_clauses": [
+    [
+      "vendor_canvasly",
+      "2",
+      "TERMINATION",
+      "CANCEL_ANYTIME"
+    ],
+    [
+      "vendor_quillnote",
+      "2",
+      "TERMINATION",
+      "CANCEL_ANYTIME"
+    ],
+    [
+      "vendor_quillnote",
+      "6.1",
+      "DATA_RESIDENCY",
+      "NON_EU_TRANSFER"
+    ],
+    [
+      "vendor_quillnote",
+      "6.2",
+      "SUBPROCESSOR",
+      "NOTICE_PERIOD"
+    ]
+  ],
+  "extra_clauses": [
+    [
+      "client_msa",
+      "14",
+      "AUTO_RENEWAL",
+      "AUTO_RENEWS"
+    ],
+    [
+      "privacy_policy",
+      "4.1",
+      "DATA_RESIDENCY",
+      "NON_EU_TRANSFER"
+    ],
+    [
+      "vendor_canvasly",
+      "1",
+      "DATA_RESIDENCY",
+      "EU_ONLY"
+    ],
+    [
+      "vendor_pipeloop",
+      "1",
+      "DATA_RESIDENCY",
+      "EU_ONLY"
+    ],
+    [
+      "vendor_quillnote",
+      "1",
+      "DATA_RESIDENCY",
+      "EU_ONLY"
+    ],
+    [
+      "vendor_quillnote",
+      "6.1",
+      "SUBPROCESSOR",
+      "NOTICE_PERIOD"
+    ],
+    [
+      "vendor_stratocast",
+      "2",
+      "FEES",
+      "RECURRING_FEE"
+    ]
+  ],
+  "traps_found": 5,
+  "traps_total": 7,
+  "missed_traps": [
+    "US sub-processor breaks EU-only promise",
+    "10-day notice vs 30 days promised to client"
+  ],
+  "unexpected_findings": [
+    [
+      "SUBPROCESSOR_NOTICE_GAP",
+      "vendor_quillnote",
+      "6.1"
+    ]
+  ],
+  "usage": {
+    "backend": "ollama",
+    "model": "qwen3:8b",
+    "calls": 6,
+    "retries": 0,
+    "prompt_tokens": 6268,
+    "completion_tokens": 2268,
+    "cache_hits": 0,
+    "seconds": 536.9519782000134,
+    "dropped_clauses": 0,
+    "fallbacks": [],
+    "total_tokens": 8536
+  },
+  "timings_measured": {
+    "load_and_chunk_s": 0.0,
+    "extraction_s": 539.1,
+    "graph_build_s": 0.2,
+    "rules_s": 0.09,
+    "total_s": 539.39
+  }
+}

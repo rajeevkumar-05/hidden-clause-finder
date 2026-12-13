@@ -1,0 +1,7 @@
+﻿
+Extractor: hybrid / qwen3:8b
+  Clause precision 81%   recall 97%
+  Planted traps found: 7/7
+    UNEXPECTED: ('SUBPROCESSOR_NOTICE_GAP', 'vendor_quillnote', '6.1')
+    missed clause: ('vendor_canvasly', '2', 'TERMINATION', 'CANCEL_ANYTIME')
+  Model calls 0 (retries 0, cache hits 6), tokens 0, total time 2.29s

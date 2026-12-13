@@ -1,0 +1,107 @@
+{
+  "extractor": "hybrid",
+  "model": "qwen3:8b",
+  "clause_precision": 0.833,
+  "clause_recall": 0.968,
+  "missed_clauses": [
+    [
+      "vendor_canvasly",
+      "2",
+      "TERMINATION",
+      "CANCEL_ANYTIME"
+    ]
+  ],
+  "extra_clauses": [
+    [
+      "client_msa",
+      "14",
+      "AUTO_RENEWAL",
+      "AUTO_RENEWS"
+    ],
+    [
+      "vendor_canvasly",
+      "1",
+      "DATA_RESIDENCY",
+      "EU_ONLY"
+    ],
+    [
+      "vendor_pipeloop",
+      "1",
+      "DATA_RESIDENCY",
+      "EU_ONLY"
+    ],
+    [
+      "vendor_quillnote",
+      "1",
+      "DATA_RESIDENCY",
+      "EU_ONLY"
+    ],
+    [
+      "vendor_quillnote",
+      "6.1",
+      "SUBPROCESSOR",
+      "NOTICE_PERIOD"
+    ],
+    [
+      "vendor_stratocast",
+      "2",
+      "FEES",
+      "RECURRING_FEE"
+    ]
+  ],
+  "traps_found": 7,
+  "traps_total": 7,
+  "missed_traps": [],
+  "unexpected_findings": [],
+  "watchlist_matches": [
+    [
+      "WATCHLIST_HIT",
+      "client_msa",
+      "9.2"
+    ],
+    [
+      "WATCHLIST_HIT",
+      "vendor_pipeloop",
+      "3.3"
+    ],
+    [
+      "WATCHLIST_HIT",
+      "vendor_pipeloop",
+      "7"
+    ]
+  ],
+  "money_sections_to_review": 0,
+  "usage": {
+    "backend": "hybrid",
+    "model": "qwen3:8b",
+    "calls": 0,
+    "retries": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "cache_hits": 6,
+    "seconds": 0.0,
+    "dropped_clauses": 1,
+    "rules_added": 3,
+    "numbers_fixed": [
+      {
+        "doc": "vendor_pipeloop",
+        "section": "3.1",
+        "note": "\u00a73.1 amount_eur: 144000 is not in the quote, corrected to 12000"
+      },
+      {
+        "doc": "vendor_quillnote",
+        "section": "6.1",
+        "note": "\u00a76.1 notice_days: 10 is not in the quote, removed"
+      }
+    ],
+    "fallbacks": [],
+    "total_tokens": 0
+  },
+  "timings_measured": {
+    "load_and_chunk_s": 0.0,
+    "extraction_s": 2.17,
+    "graph_build_s": 0.03,
+    "rules_s": 0.02,
+    "total_s": 2.22
+  }
+}

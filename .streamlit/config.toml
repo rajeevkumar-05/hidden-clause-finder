@@ -1,0 +1,27 @@
+[server]
+headless = true
+port = 8501
+
+[client]
+# Hide Streamlit's developer toolbar (its "Deploy" button would offer to publish the app to the cloud).
+toolbarMode = "viewer"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#006B5F"
+backgroundColor = "#F7F9FF"
+secondaryBackgroundColor = "#EAEEF5"
+textColor = "#171C21"
+borderColor = "#BBCAC6"
+baseRadius = "6px"
+# Fonts from the design; if there is no internet the browser falls back to system fonts.
+font = "Instrument Sans:https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap"
+headingFont = "Wix Madefor Display:https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&display=swap"
+codeFont = "Source Code Pro:https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&display=swap"
+
+[theme.sidebar]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F0F4FB"

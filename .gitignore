@@ -1,0 +1,26 @@
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Personal settings and keys: never commit
+.env
+.streamlit/secrets.toml
+
+# Local data: the founder's graph (decisions, watchlist), saved model readings, run reports
+.trapgraph/
+.cache/
+*_run_report.json
+out/*
+# ...but keep the measured evaluation results that docs/EVALUATION.md cites
+!out/eval_*.txt
+!out/eval_*.json
+
+# Founder's tags, if a contract folder is ever placed inside the repo
+documents.json
+
+# Editor and assistant tool settings (contain local paths)
+.claude/
+.vscode/
+.idea/

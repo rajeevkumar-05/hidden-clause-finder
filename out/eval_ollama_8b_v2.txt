@@ -1,0 +1,16 @@
+﻿
+Extractor: ollama / qwen3:8b
+  Clause precision 78%   recall 81%
+  Planted traps found: 6/7
+    MISSED: US sub-processor breaks EU-only promise
+    UNEXPECTED: ('DATA_RESIDENCY_CONFLICT', 'vendor_canvasly', '1')
+    UNEXPECTED: ('DATA_RESIDENCY_CONFLICT', 'vendor_pipeloop', '1')
+    UNEXPECTED: ('SUBPROCESSOR_NOTICE_GAP', 'vendor_quillnote', '6.1')
+    missed clause: ('vendor_canvasly', '2', 'TERMINATION', 'CANCEL_ANYTIME')
+    missed clause: ('vendor_pipeloop', '3.1', 'FEES', 'RECURRING_FEE')
+    missed clause: ('vendor_pipeloop', '5.1', 'IP_OWNERSHIP', 'CUSTOMER_OWNS')
+    missed clause: ('vendor_quillnote', '2', 'TERMINATION', 'CANCEL_ANYTIME')
+    missed clause: ('vendor_quillnote', '4.1', 'IP_OWNERSHIP', 'CUSTOMER_OWNS')
+    missed clause: ('vendor_quillnote', '6.1', 'DATA_RESIDENCY', 'NON_EU_TRANSFER')
+  Model calls 7 (retries 1, cache hits 0), tokens 9815, total time 560.25s
+ELAPSED_S=561

@@ -1,0 +1,59 @@
+{
+  "extractor": "rules",
+  "model": "regex-rules-v1",
+  "clause_precision": 1.0,
+  "clause_recall": 0.968,
+  "missed_clauses": [
+    [
+      "vendor_canvasly",
+      "2",
+      "TERMINATION",
+      "CANCEL_ANYTIME"
+    ]
+  ],
+  "extra_clauses": [],
+  "traps_found": 7,
+  "traps_total": 7,
+  "missed_traps": [],
+  "unexpected_findings": [],
+  "watchlist_matches": [
+    [
+      "WATCHLIST_HIT",
+      "client_msa",
+      "9.2"
+    ],
+    [
+      "WATCHLIST_HIT",
+      "vendor_pipeloop",
+      "3.3"
+    ],
+    [
+      "WATCHLIST_HIT",
+      "vendor_pipeloop",
+      "7"
+    ]
+  ],
+  "money_sections_to_review": 1,
+  "usage": {
+    "backend": "rules",
+    "model": "regex-rules-v1",
+    "calls": 0,
+    "retries": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "cache_hits": 0,
+    "seconds": 0.0,
+    "dropped_clauses": 0,
+    "rules_added": 0,
+    "numbers_fixed": [],
+    "fallbacks": [],
+    "total_tokens": 0
+  },
+  "timings_measured": {
+    "load_and_chunk_s": 0.0,
+    "extraction_s": 0.02,
+    "graph_build_s": 0.02,
+    "rules_s": 0.02,
+    "total_s": 0.06
+  }
+}

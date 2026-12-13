@@ -1,0 +1,13 @@
+﻿
+Extractor: ollama / qwen3:8b
+  Clause precision 79%   recall 87%
+  Planted traps found: 5/7
+    MISSED: US sub-processor breaks EU-only promise
+    MISSED: 10-day notice vs 30 days promised to client
+    UNEXPECTED: ('SUBPROCESSOR_NOTICE_GAP', 'vendor_quillnote', '6.1')
+    missed clause: ('vendor_canvasly', '2', 'TERMINATION', 'CANCEL_ANYTIME')
+    missed clause: ('vendor_quillnote', '2', 'TERMINATION', 'CANCEL_ANYTIME')
+    missed clause: ('vendor_quillnote', '6.1', 'DATA_RESIDENCY', 'NON_EU_TRANSFER')
+    missed clause: ('vendor_quillnote', '6.2', 'SUBPROCESSOR', 'NOTICE_PERIOD')
+  Model calls 6 (retries 0, cache hits 0), tokens 8536, total time 539.39s
+ELAPSED_S=540
