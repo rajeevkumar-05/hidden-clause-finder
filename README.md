@@ -25,7 +25,12 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the diagram.
 
 ## Try it (free, about 10 minutes, mostly the model download)
 
-Needs Python 3.10+ and [Ollama](https://ollama.com) (free). 8 GB RAM minimum, 16 GB recommended.
+Needs Python 3.10+, Git and [Ollama](https://ollama.com) (all free). 8 GB RAM minimum, 16 GB recommended. Start the Ollama app before running the setup.
+
+```bash
+git clone https://github.com/rajeevkumar-05/hidden-clause-finder.git
+cd hidden-clause-finder
+```
 
 **Windows (PowerShell)**
 ```powershell
@@ -39,15 +44,17 @@ bash setup.sh
 bash start.sh
 ```
 
-The setup script installs two Python packages (`relate-db`, `streamlit`), downloads the right model for your RAM (`qwen3:8b` ≈ 5 GB, or `qwen3:4b` ≈ 2.5 GB under 16 GB RAM), and runs a pre-flight check that tells you exactly what is missing.
+The setup script installs three Python packages (`relate-db`, `streamlit`, `pypdf`), downloads the right model for your RAM (`qwen3:8b` ≈ 5 GB, or `qwen3:4b` ≈ 2.5 GB on laptops with less than about 15 GB usable RAM), and runs a pre-flight check that tells you exactly what is missing.
 
 The app opens at http://localhost:8501 with the synthetic **Founder Contract Pack** pre-selected. Press **Run audit**.
 
 **Default reader:** the local model plus an offline-rules safety net. The rules add any clause the model missed, and each quote is labelled with who found it.
 
-**No Ollama, or a small laptop?** In the app, choose **Offline rules (no AI model)** for a zero-download run, or **Groq free tier** (put a free key in `.env`, synthetic data only).
+**No Ollama, or a small laptop?** In the app, choose **Offline rules only** for a zero-download run, or **Groq free tier** (put a free key in `.env`, synthetic data only).
 
 ### Command line
+
+Run these inside the project's Python environment (`.\.venv\Scripts\python.exe` on Windows, `.venv/bin/python` on macOS/Linux, or activate it first).
 
 ```bash
 python -m trapgraph check                         # pre-flight check
