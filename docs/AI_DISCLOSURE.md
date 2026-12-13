@@ -7,7 +7,7 @@ All runtime options are free. No paid credits, paid plans or subscriptions are u
 | Model | Provider / how it runs | Role in the agent | Plan | Calls per audit of the 6-doc pack | Tokens per audit |
 |---|---|---|---|---|---|
 | `qwen3:8b` (default from 15 GB reported RAM, i.e. "16 GB" machines) | Alibaba Qwen, open weights (Apache-2.0), run locally with Ollama | Reads each contract and returns structured clauses with exact quotes | Open-weight, free, local | 6 (1 per document) + retries; 0 on a cached re-run. Measured: 6–7 calls, 0–1 retry | Measured over 3 runs: 7,950–9,815 tokens; 523–560 s on a CPU-only i5-12450H laptop, 16 GB RAM. Real 8,200-word DPA (HubSpot, 13 Dec): 7 calls (6 batches + 1 retry), 22,670 tokens, 26 min |
-| `qwen3:4b` (default under 15 GB reported RAM) | Same, smaller | Same | Open-weight, free, local | Same as 8B (6 + retries) | ESTIMATED: similar token count to the 8B (same prompts), faster per token; not yet measured |
+| `qwen3:4b` (default under 15 GB reported RAM) | Same, smaller | Same | Open-weight, free, local | 6 + retries; measured 9 (3 retries) | MEASURED (13 Dec, same laptop): 9 calls (3 retries), 16,600 tokens, 599 s for the 6-document pack |
 | `openai/gpt-oss-20b` (optional) | Groq API | Same, for users without a local model; synthetic or public documents only | Groq free tier | 6 + retries | ESTIMATED: ~8,000–10,000 tokens per audit (same prompts as the local model), well inside the free tier's daily limits; not yet measured |
 | Offline rules (no model) | Our own regex classifier | Safety net in the default **hybrid** reader (adds clauses the model missed, each tagged "rules"); zero-download fallback | n/a | 0 | 0 |
 

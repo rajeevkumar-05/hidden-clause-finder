@@ -10,10 +10,13 @@
 | Offline rules | 100% | 97% (missed Canvasly §2 "cancel at any time") | 7/7 | 0 | 0 | 0.3 s | MEASURED. Optimistic: written alongside this pack |
 | Ollama `qwen3:8b` | 76–79% | 81–87% | 5–6/7 | 6–7 (0–1 retry) | 7,950–9,815 | 523–560 s | MEASURED, 3 runs on a CPU-only laptop (i5-12450H, 16 GB RAM), 3 Dec 2026 |
 | **Hybrid** `qwen3:8b` + offline rules (default) | 83% | 97% | 7/7 | 6 (0 retries) | 8,536 | 541 s | MEASURED, fresh run, same laptop, 3 Dec 2026 (81% then); 83% after the 13 Dec quote checks below, same saved model output. Rules part is optimistic |
-| Ollama `qwen3:4b` | TODO | TODO | TODO | TODO | TODO | TODO | |
+| Ollama `qwen3:4b` | 77% | 87% | 6/7 (missed the US sub-processor, Quillnote §6.1) | 9 (3 retries) | 16,600 | 599 s | MEASURED, fresh run, same laptop, 13 Dec 2026 (`out/eval_ollama_4b.txt`) |
+| **Hybrid** `qwen3:4b` + offline rules | 79% | 97% | 7/7 | same readings | same | 599 s first read; 2.6 s re-run | MEASURED, 13 Dec 2026 (`out/eval_hybrid_4b.txt`). The default on laptops with less than ~15 GB usable RAM |
 | Groq `openai/gpt-oss-20b` | TODO | TODO | TODO | TODO | TODO | TODO | |
 
 Pick the default model from this table, not by opinion.
+
+**What the 4B result means for small laptops:** the smaller model is *not* faster here. It needed 3 retries (quotes not found word for word), so it made 9 calls and used about twice the tokens of the 8B, for a similar total time. But with the offline rules next to it, the default hybrid reader still finds **7 of 7 traps**, so an 8 GB laptop gets the same findings, just with more retries.
 
 ### `qwen3:8b` runs in detail (raw output in `out/eval_ollama_8b*.txt`)
 

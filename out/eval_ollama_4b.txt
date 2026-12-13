@@ -1,0 +1,11 @@
+
+Extractor: ollama / qwen3:4b
+  Clause precision 77%   recall 87%
+  Planted traps found: 6/7
+    MISSED: US sub-processor breaks EU-only promise
+    missed clause: ('client_msa', '3', 'FEES', 'RECURRING_FEE')
+    missed clause: ('vendor_canvasly', '2', 'TERMINATION', 'CANCEL_ANYTIME')
+    missed clause: ('vendor_quillnote', '2', 'TERMINATION', 'CANCEL_ANYTIME')
+    missed clause: ('vendor_quillnote', '6.1', 'DATA_RESIDENCY', 'NON_EU_TRANSFER')
+  Safety nets: 3 watchlist match(es), 1 money section(s) left for the founder to read
+  Model calls 9 (retries 3, cache hits 0), tokens 16600, total time 598.66s

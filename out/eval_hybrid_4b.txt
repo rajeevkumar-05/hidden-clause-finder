@@ -1,0 +1,7 @@
+
+Extractor: hybrid / qwen3:4b
+  Clause precision 79%   recall 97%
+  Planted traps found: 7/7
+    missed clause: ('vendor_canvasly', '2', 'TERMINATION', 'CANCEL_ANYTIME')
+  Safety nets: 3 watchlist match(es), 0 money section(s) left for the founder to read
+  Model calls 0 (retries 0, cache hits 6), tokens 0, total time 2.6s

@@ -50,7 +50,7 @@ Early-stage founders sign SaaS terms, data processing agreements and client cont
 
 ## How we tested it
 
-- **Synthetic benchmark:** 6 contracts for a fictional French startup with 7 planted traps, plus one harmless clause the agent flags on purpose so the founder can reject it. The default hybrid reader finds **7 of 7 traps** (clause precision 83%, recall 97%). The model alone found 5–6 of 7 over three runs, which is why the rules safety net is the default.
+- **Synthetic benchmark:** 6 contracts for a fictional French startup with 7 planted traps, plus one harmless clause the agent flags on purpose so the founder can reject it. The default hybrid reader finds **7 of 7 traps** (clause precision 83%, recall 97%). The model alone found 5–6 of 7 over three runs, which is why the rules safety net is the default. On the smaller `qwen3:4b` that 8 GB laptops get, the model alone found 6 of 7 and the hybrid reader again 7 of 7.
 - **A real contract:** HubSpot's public Data Processing Agreement (about 8,200 words), saved from its web page. The model's raw output was noisy: 14 "data can leave the EU" findings for one vendor, half with no evidence. After we required quotes to show the claim and grouped findings per vendor, it became **one finding** (HubSpot "may access and Process Customer Personal Data on a global basis") with six supporting clauses. Two clauses with unconfirmed figures went to the founder's reading list.
 - **Time:** about 9 minutes for the six-contract pack and 26 minutes for the HubSpot DPA on a CPU-only laptop (i5-12450H, 16 GB RAM). Re-runs take seconds.
 

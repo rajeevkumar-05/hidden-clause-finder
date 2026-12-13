@@ -1,0 +1,128 @@
+{
+  "extractor": "ollama",
+  "model": "qwen3:4b",
+  "clause_precision": 0.771,
+  "clause_recall": 0.871,
+  "missed_clauses": [
+    [
+      "client_msa",
+      "3",
+      "FEES",
+      "RECURRING_FEE"
+    ],
+    [
+      "vendor_canvasly",
+      "2",
+      "TERMINATION",
+      "CANCEL_ANYTIME"
+    ],
+    [
+      "vendor_quillnote",
+      "2",
+      "TERMINATION",
+      "CANCEL_ANYTIME"
+    ],
+    [
+      "vendor_quillnote",
+      "6.1",
+      "DATA_RESIDENCY",
+      "NON_EU_TRANSFER"
+    ]
+  ],
+  "extra_clauses": [
+    [
+      "client_msa",
+      "14",
+      "AUTO_RENEWAL",
+      "AUTO_RENEWS"
+    ],
+    [
+      "privacy_policy",
+      "4.1",
+      "SUBPROCESSOR",
+      "NOTICE_PERIOD"
+    ],
+    [
+      "vendor_canvasly",
+      "1",
+      "DATA_RESIDENCY",
+      "EU_ONLY"
+    ],
+    [
+      "vendor_pipeloop",
+      "1",
+      "DATA_RESIDENCY",
+      "EU_ONLY"
+    ],
+    [
+      "vendor_quillnote",
+      "1",
+      "DATA_RESIDENCY",
+      "EU_ONLY"
+    ],
+    [
+      "vendor_quillnote",
+      "6.1",
+      "SUBPROCESSOR",
+      "NOTICE_PERIOD"
+    ],
+    [
+      "vendor_stratocast",
+      "1",
+      "DATA_RESIDENCY",
+      "EU_ONLY"
+    ],
+    [
+      "vendor_stratocast",
+      "2",
+      "FEES",
+      "RECURRING_FEE"
+    ]
+  ],
+  "traps_found": 6,
+  "traps_total": 7,
+  "missed_traps": [
+    "US sub-processor breaks EU-only promise"
+  ],
+  "unexpected_findings": [],
+  "watchlist_matches": [
+    [
+      "WATCHLIST_HIT",
+      "client_msa",
+      "9.2"
+    ],
+    [
+      "WATCHLIST_HIT",
+      "vendor_pipeloop",
+      "3.3"
+    ],
+    [
+      "WATCHLIST_HIT",
+      "vendor_pipeloop",
+      "7"
+    ]
+  ],
+  "money_sections_to_review": 1,
+  "usage": {
+    "backend": "ollama",
+    "model": "qwen3:4b",
+    "calls": 9,
+    "retries": 3,
+    "prompt_tokens": 11985,
+    "completion_tokens": 4615,
+    "cache_hits": 0,
+    "seconds": 595.9950623999466,
+    "dropped_clauses": 0,
+    "rules_added": 0,
+    "numbers_fixed": [],
+    "fallbacks": [],
+    "total_tokens": 16600
+  },
+  "timings_measured": {
+    "load_and_chunk_s": 0.13,
+    "extraction_s": 598.36,
+    "graph_build_s": 0.09,
+    "rules_s": 0.09,
+    "total_s": 598.66
+  }
+}

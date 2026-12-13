@@ -1,0 +1,108 @@
+{
+  "extractor": "hybrid",
+  "model": "qwen3:4b",
+  "clause_precision": 0.789,
+  "clause_recall": 0.968,
+  "missed_clauses": [
+    [
+      "vendor_canvasly",
+      "2",
+      "TERMINATION",
+      "CANCEL_ANYTIME"
+    ]
+  ],
+  "extra_clauses": [
+    [
+      "client_msa",
+      "14",
+      "AUTO_RENEWAL",
+      "AUTO_RENEWS"
+    ],
+    [
+      "privacy_policy",
+      "4.1",
+      "SUBPROCESSOR",
+      "NOTICE_PERIOD"
+    ],
+    [
+      "vendor_canvasly",
+      "1",
+      "DATA_RESIDENCY",
+      "EU_ONLY"
+    ],
+    [
+      "vendor_pipeloop",
+      "1",
+      "DATA_RESIDENCY",
+      "EU_ONLY"
+    ],
+    [
+      "vendor_quillnote",
+      "1",
+      "DATA_RESIDENCY",
+      "EU_ONLY"
+    ],
+    [
+      "vendor_quillnote",
+      "6.1",
+      "SUBPROCESSOR",
+      "NOTICE_PERIOD"
+    ],
+    [
+      "vendor_stratocast",
+      "1",
+      "DATA_RESIDENCY",
+      "EU_ONLY"
+    ],
+    [
+      "vendor_stratocast",
+      "2",
+      "FEES",
+      "RECURRING_FEE"
+    ]
+  ],
+  "traps_found": 7,
+  "traps_total": 7,
+  "missed_traps": [],
+  "unexpected_findings": [],
+  "watchlist_matches": [
+    [
+      "WATCHLIST_HIT",
+      "client_msa",
+      "9.2"
+    ],
+    [
+      "WATCHLIST_HIT",
+      "vendor_pipeloop",
+      "3.3"
+    ],
+    [
+      "WATCHLIST_HIT",
+      "vendor_pipeloop",
+      "7"
+    ]
+  ],
+  "money_sections_to_review": 0,
+  "usage": {
+    "backend": "hybrid",
+    "model": "qwen3:4b",
+    "calls": 0,
+    "retries": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "cache_hits": 6,
+    "seconds": 0.0,
+    "dropped_clauses": 0,
+    "rules_added": 3,
+    "numbers_fixed": [],
+    "fallbacks": [],
+    "total_tokens": 0
+  },
+  "timings_measured": {
+    "load_and_chunk_s": 0.02,
+    "extraction_s": 2.4,
+    "graph_build_s": 0.1,
+    "rules_s": 0.08,
+    "total_s": 2.6
+  }
+}
