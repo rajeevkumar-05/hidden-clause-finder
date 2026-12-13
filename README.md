@@ -126,4 +126,4 @@ tests/                  unit tests
 
 ## License
 
-TODO: choose a license for this code before publishing (e.g. MIT). Relate and Streamlit are Apache-2.0.
+This project is released under the MIT License (see [LICENSE](LICENSE)). Relate and Streamlit are Apache-2.0.
