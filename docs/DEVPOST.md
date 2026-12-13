@@ -43,6 +43,7 @@ Early-stage founders sign SaaS terms, data processing agreements and client cont
 - **Qwen3 8B, open weights, run locally with Ollama**, with JSON-schema-constrained output. Long contracts are sent in batches that fit its context window. Contracts never leave the laptop; an optional Groq free-tier reader exists for public or synthetic documents only.
 - **A "hybrid" reader**: deterministic offline rules run next to the model and add any clause it missed. Each quote is labelled with who found it (model, rules, or both).
 - **Relate**, an embedded graph database, for documents, clauses, parties, data flows, findings and human decisions. The trap rules are Cypher queries, so every finding is a readable, repeatable path.
+- **AI-assisted building, declared:** Claude Code helped write the code, tests and docs; Google Stitch generated the interface designs. Every change was reviewed by the team.
 - **A validator** that enforces word-for-word quotes, figures written in the quote, and evidence for data-transfer claims.
 - **34 automated tests** and an evaluation script that scores the reader against a hand-written answer key.
 
@@ -94,7 +95,7 @@ TODO: 2–4 names and roles.
 
 ### Required sections (link or paste from the repo)
 
-- **AI Disclosure:** `docs/AI_DISCLOSURE.md`. TODO: list every AI tool the team used, including Claude Code.
+- **AI Disclosure:** `docs/AI_DISCLOSURE.md`. Runtime: Qwen3 open weights via Ollama (free, local), optional Groq free tier, or no model. Built with the help of Claude Code (Anthropic) for code, tests and docs, and Google Stitch for the interface design. TODO: add any other AI tool a teammate used, or delete this TODO.
 - **Time-Saved Report:** `docs/TIME_SAVED.md`. TODO: stopwatch timings of a manual review.
 - **Human Judgment:** `docs/HUMAN_JUDGMENT.md`
 - **Responsible AI:** `docs/RESPONSIBLE_AI.md`

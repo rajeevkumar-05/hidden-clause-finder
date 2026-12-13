@@ -24,7 +24,10 @@ Re-runs reuse saved model readings: 0 calls and 0 tokens when the contracts and 
 | Tool | Use |
 |---|---|
 | Claude Code (Anthropic), model Claude Opus 5.5 | Helped design the architecture, write code, tests, the synthetic contracts and documentation. Every output was reviewed by the team. |
-| TODO: list any other AI tools the team used (ChatGPT, Copilot, Cursor…) | |
+| Google Stitch (Google, AI UI design tool) | Generated the screen designs the app's interface follows (layout, colours, page structure). The Streamlit code implementing them was written with Claude Code. |
+| TODO: any other AI tool the team used to build, write or present the project (ChatGPT, Gemini, Copilot, Cursor, writing or translation tools, AI video/voice tools…), free or paid | |
+
+Commits made with Claude Code carry a `Co-Authored-By: Claude` line, so the repository history shows which changes were AI-assisted.
 
 ## 3. Open-source libraries and services
 
