@@ -6,12 +6,14 @@
 
 - **Benchmark:** 6 synthetic contracts written by our team for a fictional startup (`data/founder_contract_pack/`). Every file is marked "SYNTHETIC DOCUMENT". No real company, person or contract was used.
 - **Answer key:** written by hand by our team (`data/answer_key.json`).
+- **One real, public contract for testing:** HubSpot's Data Processing Agreement, saved from its public web page on 13 Dec 2026, used only as a local test file to check the agent on real wording (results in `docs/EVALUATION.md`). It is not stored in the repository and was not sent to any cloud service.
 - **No training or fine-tuning:** we use off-the-shelf open-weight models as they are.
 
 ## Privacy
 
 - **Local-first by default:** the Ollama reader, the Relate graph and the app all run on the user's machine. Contracts, extracted clauses and decisions are stored only in local folders (`.trapgraph/`, `.cache/`, `out/`), which are git-ignored.
 - **The optional Groq reader sends contract text to Groq's cloud (US).** The app labels it "synthetic or public documents only". Groq states it does not train on API data. Inference data is not kept by default, but logs may be kept up to 30 days for abuse monitoring. Check Groq's current terms before using it with anything real.
+- **Founder's own data stays local:** decisions, reasons, the watchlist and the document tags (`documents.json`, saved in the contract folder) never leave the laptop and are git-ignored.
 - **No secrets in the repo:** API keys live only in `.env`, which is git-ignored. `.env.example` has no values.
 - **No telemetry:** Streamlit usage statistics are switched off in the start scripts. Relate's embedded Python API does not collect telemetry.
 

@@ -255,6 +255,50 @@ def open_finding(fid: str):
     st.switch_page(P_DETAIL)
 
 
+@st.cache_data(ttl=20, show_spinner=False)
+def model_status() -> tuple[bool, str, str]:
+    """(ready, model name, plain-language status) for the local AI model."""
+    from trapgraph.extract import make_backend
+    b = make_backend("hybrid")
+    if b.available():
+        return True, b.model, f"The local AI model ({b.model}) is ready."
+    try:
+        import urllib.request
+        urllib.request.urlopen(b.host + "/api/tags", timeout=2)
+        return False, b.model, (f"Ollama is running, but the model {b.model} is not downloaded yet. "
+                                f"In a terminal, run: ollama pull {b.model}")
+    except Exception:
+        return False, b.model, "The local AI model is not available: Ollama is not running or not installed."
+
+
+def welcome_guide(expanded: bool):
+    """A founder should be able to use the app without help from the team."""
+    ok, model, msg = model_status()
+    reader = ("**Local model + offline rules safety net** (recommended; the model is ready)" if ok else
+              "**Offline rules only** for now. " + msg + " Start the Ollama app, then reload, to use the AI reader.")
+    with st.expander("New here? How to run your first check (2 minutes)", expanded=expanded,
+                     icon=":material/school:"):
+        st.markdown(f"""
+1. **Start new audit → pick a folder.** The sample *Founder Contract Pack* is already selected, so you can try it now.
+   For your own contracts, put your client contracts, privacy policy and vendor terms (PDF, Word, a saved web page
+   or pasted text) in one folder.
+2. **Check who each document is with.** The app guesses; fix any row marked *guess*. Your own promises (client
+   contracts, privacy policy) are what vendor terms are checked against.
+3. **Set your limits and pick a reader.** Use {reader}. A first read takes a few minutes per contract on a laptop;
+   re-runs take seconds.
+4. **Decide every finding.** Each card shows the exact quotes from both contracts, the data path, the money at
+   stake and how it could be a false positive. Choose *Request redline*, *Accept risk*, *Reject* or *Escalate to
+   lawyer*; accepting or rejecting needs a short reason.
+5. **Read what no rule covered.** If the app lists money clauses it could not check, read them and confirm.
+   Then the redline email draft unlocks. Nothing is ever sent for you.
+
+The yellow **Audit incomplete** banner means something was not read or a figure was corrected: it tells you what
+to check. This is decision support, not legal advice.
+""")
+        if st.button("Start my first audit", type="primary", icon=":material/play_arrow:", key="guide-start"):
+            st.switch_page(P_START)
+
+
 def no_audit_yet():
     st.info("No audit yet. Start one to see results here.")
     if st.button("Start new audit", type="primary", icon=":material/add_circle:"):
@@ -306,8 +350,10 @@ def page_overview():
                    "Review vendor commitments against your client promises before you sign.")
     if right.button("Start new audit", type="primary", icon=":material/add_circle:", width="stretch"):
         st.switch_page(P_START)
-    if not findings and not s["documents"]:
-        no_audit_yet()
+    first_time = not findings and not s["documents"]
+    welcome_guide(expanded=first_time)
+    if first_time:
+        st.stop()
 
     open_f = [f for f in findings if f["status"] == OPEN]
     high_docs = {f["vendor_doc"] for f in findings
@@ -472,8 +518,16 @@ def page_start():
     with st.container(key="card-s3"):
         st.markdown('<div class="step"><span class="n">3</span>Select clause reader</div>', unsafe_allow_html=True)
         with st.container(key="reader"):
+            ok, model, msg = model_status()
             extractor = st.radio("Clause reader", list(EXTRACTORS), format_func=lambda k: EXTRACTORS[k][0],
-                                 captions=[EXTRACTORS[k][1] for k in EXTRACTORS], label_visibility="collapsed")
+                                 captions=[EXTRACTORS[k][1] for k in EXTRACTORS], label_visibility="collapsed",
+                                 index=0 if ok else list(EXTRACTORS).index("rules"))
+        if ok:
+            st.caption(f"✅ {msg}")
+        else:
+            st.warning(f"{msg} The AI readers will not work until it is; **Offline rules only** is selected so you "
+                       f"can still run a check now. To use the AI model: install Ollama (free, ollama.com), start it, "
+                       f"run `ollama pull {model}`, then reload this page.", icon=":material/info:")
     st.write("")
     with st.container(key="card-s4"):
         st.markdown('<div class="step"><span class="n">4</span>Review and run</div>', unsafe_allow_html=True)

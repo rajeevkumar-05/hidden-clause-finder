@@ -6,6 +6,8 @@
 
 Every number below is labelled **MEASURED** or **ESTIMATED**. Replace the `TODO` cells with your own stopwatch results before submitting.
 
+**How to measure:** follow [TESTING_PROTOCOL.md](TESTING_PROTOCOL.md). Test A times a manual review; Test B times an outside person using the app unaided.
+
 ## Before: manual review
 
 Method: one team member who has not seen the answer key reviews the pack with a stopwatch. They list every conflict between the vendor contracts and the two internal documents, then draft change-request emails.
@@ -26,9 +28,10 @@ Reference estimate until measured: **60-90 min** for a careful first pass, plus 
 | Step | Time | Status |
 |---|---|---|
 | Set risk posture | ~1 min | ESTIMATED |
-| Agent run, offline rules reader (this repo's dev laptop, 12 GB RAM) | 0.3 s | MEASURED (`out/run_report.json`) |
-| Agent run, Ollama `qwen3:8b` / `qwen3:4b` | TODO | MEASURED (`out/run_report.json` → `timings_measured.total_s`) |
-| Founder reviews 7 findings and decides | TODO (expect 8-12 min) | MEASURED with stopwatch |
+| Agent run, offline rules reader (i5-12450H laptop, 16 GB RAM, no GPU) | 0.3 s | MEASURED (`out/run_report.json`) |
+| Agent run, default hybrid reader (`qwen3:8b` + rules), first read | 541 s ≈ 9 min (model alone: 523–560 s over 3 runs) | MEASURED, same laptop (`docs/EVALUATION.md`) |
+| Agent run, any later re-run of the same contracts | a few seconds | MEASURED (saved readings) |
+| Founder reviews the findings (10 on the sample pack, 2 of them watchlist matches) and decides | TODO (expect 8-12 min) | MEASURED with stopwatch |
 | Edit and send the redline draft | TODO (expect 5 min) | MEASURED with stopwatch |
 | **Total** | **TODO** | |
 

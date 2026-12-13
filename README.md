@@ -23,6 +23,14 @@ This agent finds those chains, shows the exact quotes and the path behind each o
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the diagram.
 
+## For judges: test it free in 5 minutes
+
+Everything runs on your own machine at no cost: no account, no API key, no paid service.
+
+- **Quick test, no AI download:** install Python 3.10+ and Git, run the setup below (it skips the model if Ollama is not installed), start the app, pick **Offline rules only** under *Select clause reader*, and press **Run audit**. It takes about one second.
+- **Full test with the free local AI model:** also install [Ollama](https://ollama.com). Setup downloads the model (about 5 GB) once; the first audit takes about 9 minutes on a laptop without a graphics card.
+- **Try the human checkpoint:** open any finding, read the quotes and the data path, then **Reject**, **Accept risk** (both need a reason), **Escalate** or **Request redline**. The **Redline draft** page stays locked until every finding is decided. Nothing is ever sent.
+
 ## Try it (free, about 10 minutes, mostly the model download)
 
 Needs Python 3.10+, Git and [Ollama](https://ollama.com) (all free). 8 GB RAM minimum, 16 GB recommended. Start the Ollama app before running the setup.
