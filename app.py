@@ -134,6 +134,8 @@ div[class*="st-key-frow-"] button:hover {{color:var(--p) !important; text-decora
 .quote .who {{font-size:.75rem; color:var(--onv); margin-top:.35rem;}} .quote .who.warn {{color:#9B4426; font-weight:600;}}
 .soft {{background:var(--low); border-radius:10px; padding:1rem 1.15rem; height:100%; font-size:.88rem; color:var(--onv);}}
 .soft .qh {{font-weight:600; color:var(--on); margin-bottom:.35rem;}} .soft.fix .qh {{color:var(--p);}}
+.soft.plain {{border-left:4px solid var(--p); font-size:.98rem; color:var(--on); margin:.3rem 0 .9rem; height:auto;}}
+.soft.plain .qh {{color:var(--p);}} .soft.plain .src {{font-size:.75rem; color:var(--onv); margin-top:.5rem;}}
 
 /* start audit */
 .step {{display:flex; align-items:center; gap:.6rem; font-family:'Wix Madefor Display',sans-serif; font-size:1.2rem;
@@ -327,6 +329,39 @@ def quote_html(c: dict, kind: str, heading: str) -> str:
            if src in SOURCE_LABEL else "")
     return (f'<div class="quote {kind}"><div class="qh">{heading}</div>{esc(c["quote"])}'
             f'<div class="src">{esc(c["doc"])}, §{esc(c["section"])}</div>{who}</div>')
+
+
+def plain_words_card(f: dict):
+    """The AI model's short explanation of the flagged clause, checked against the contract; or why there is none."""
+    if f.get("plain_status") == "ok" and f.get("plain"):
+        st.markdown(f'<div class="soft plain"><div class="qh">In plain words</div>{esc(f["plain"])}'
+                    f'<div class="src">🤖 Written by the AI model ({esc(f.get("plain_model"))}) from the quoted clause only. '
+                    'Its figures and places were checked against the contract; the quote below is what counts.</div></div>',
+                    unsafe_allow_html=True)
+        return
+    if f.get("plain_note"):
+        st.caption(f["plain_note"])
+    ready, _, _ = model_status()
+    if not ready:
+        st.caption("A plain-words explanation of this clause needs the local AI model. Start the Ollama app to get one.")
+        return
+    with st.container(key=f"plain-ask-{f['id']}"):
+        if st.button("Explain this clause in plain words", icon=":material/translate:", type="secondary",
+                     help="The local AI model reads only this clause and its section (about 30-60 seconds). "
+                          "Nothing leaves your computer."):
+            from trapgraph.explain import explain_finding, founder_company, local_backend
+            from trapgraph.extract import Usage
+            b = local_backend()
+            if b is None:
+                st.warning("The local AI model stopped answering. Start the Ollama app, then try again.")
+                return
+            with TrapGraph() as g:          # closed again before the model call, so other pages are not blocked
+                us = founder_company(g)
+            with st.spinner("The local AI model is reading this clause…"):
+                r = explain_finding(f, b, Usage(backend="ollama", model=b.model), us=us)
+            with TrapGraph() as g:
+                g.set_plain(f["id"], r)
+            st.rerun()
 
 
 def read_more(c: dict):
@@ -543,8 +578,11 @@ def page_start():
                    "require_eu_residency": eu, "forbid_ai_training": ai, "require_ip_ownership": ip}
         bar = st.progress(0.0, text="Reading contracts…")
 
-        def progress(i, n, name):
-            bar.progress(i / n, text=f"Reading {name} ({i + 1}/{n})")
+        def progress(i, n, name, stage="reading"):
+            if stage == "explaining":
+                bar.progress(i / n, text=f"Writing plain-words summaries: {name} ({i + 1}/{n})")
+            else:
+                bar.progress(i / n, text=f"Reading {name} ({i + 1}/{n})")
 
         try:
             if edited is not None:
@@ -663,6 +701,7 @@ def page_detail():
                 f'<span style="font-size:.85rem;font-weight:600;color:#3C4947">{esc(f["vendor"])}</span>', unsafe_allow_html=True)
     st.markdown(f'<h1 style="margin:.3rem 0 .2rem">{esc(f["title"])}</h1>'
                 f'<div class="sub" style="margin:0 0 .4rem">{esc(f["summary"])} {esc(f["detail"])}</div>', unsafe_allow_html=True)
+    plain_words_card(f)
     if f["exposure_eur"]:
         st.markdown(f'<div class="expo"><div class="k">Financial exposure</div><div class="v">{money(f["exposure_eur"])}</div>'
                     f'<div class="n">{esc(f["exposure_note"])}</div></div>', unsafe_allow_html=True)

@@ -16,7 +16,7 @@ KEY = ROOT / "data" / "answer_key.json"
 def evaluate(extractor: str, pack=DEFAULT_PACK, use_cache: bool = True) -> dict:
     key = json.loads(KEY.read_text(encoding="utf-8"))
     with TrapGraph(":memory:") as g:
-        report = run_audit(g, pack, extractor, posture={}, use_cache=use_cache)
+        report = run_audit(g, pack, extractor, posture={}, use_cache=use_cache, explain=False)
         got = {tuple(r.values()) for r in g.q(
             "MATCH (d:Document)-[:CONTAINS]->(c:Clause) WHERE c.category <> 'WATCHLIST' RETURN d.id AS d, c.section AS s, c.category AS c, c.stance AS st")}
         found = g.q("""MATCH (f:Finding)-[:FLAGS {role: 'vendor'}]->(c:Clause)

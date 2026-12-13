@@ -11,6 +11,8 @@ All runtime options are free. No paid credits, paid plans or subscriptions are u
 | `openai/gpt-oss-20b` (optional) | Groq API | Same, for users without a local model; synthetic or public documents only | Groq free tier | 6 + retries | ESTIMATED: ~8,000–10,000 tokens per audit (same prompts as the local model), well inside the free tier's daily limits; not yet measured |
 | Offline rules (no model) | Our own regex classifier | Safety net in the default **hybrid** reader (adds clauses the model missed, each tagged "rules"); zero-download fallback | n/a | 0 | 0 |
 
+**"In plain words" explanations (same local model).** After the rules have found the traps, the model writes a 1–3 sentence everyday-English explanation of each flagged clause. It sees only that clause and its section. Any figure or non-EU place not written there, or reassuring wording ("harmless", "protects you"), gets one retry and otherwise hides the explanation. It does not decide anything. MEASURED (13 Dec, `qwen3:8b`, same laptop, 10 findings of the sample pack): 10 calls, 0 retries, 10 shown / 0 hidden, 4,235 tokens, 132 s; 0 calls on a cached re-run. With the Groq reader the same step uses Groq; with "Offline rules only" it is skipped, and a button on each finding asks the local model later.
+
 The default reader is **hybrid**: the local model above, plus the offline rules. It makes the same model calls and uses the same tokens as the model alone.
 
 Measured values: run `python -m trapgraph audit --extractor ollama --no-cache` and copy `extractor.calls`, `extractor.retries` and `extractor.total_tokens` from `out/run_report.json`.

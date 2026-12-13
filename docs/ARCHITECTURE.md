@@ -23,6 +23,7 @@ flowchart TB
     end
 
     subgraph H["4 · Human checkpoint"]
+        PW["In plain words<br/>AI explains each flagged clause<br/>figures and places checked<br/>against the contract"]
         Q["Review queue: one card per vendor and conflict<br/>path · quotes · € exposure · how it could be a false positive<br/>+ audit health banner for anything not read"]
         DEC(["Founder decides each finding: redline · accept · reject · escalate<br/>(reason required) and confirms reading the uncovered money clauses"])
     end
@@ -41,6 +42,8 @@ flowchart TB
     X --> R
     P --> R
     V --> U
+    R --> PW
+    PW --> Q
     R --> Q
     U --> Q
     Q --> DEC
@@ -60,6 +63,7 @@ What the founder decides feeds the next audit: rejected findings are remembered 
 | `(:Clause)-[:CONTRADICTS {rule, severity, reason}]->(:Clause)` | our promise vs. vendor clause |
 | `(:Clause)-[:BREACHES {reason}]->(:RiskThreshold)` | vendor clause vs. founder's own limit |
 | `(:Finding)-[:FLAGS {role}]->(:Clause)` | role = promise / vendor / context |
+| `Finding.plain`, `plain_status`, `plain_note` | the "In plain words" explanation by the AI model, `ok` / `hidden` (failed the check, with the reason) / `failed` (model did not answer) |
 | `(:Finding)-[:EVALUATED_BY]->(:HumanDecision)<-[:EVALUATED_BY]-(:Clause)` | founder's decision, reason and time |
 | `(:Override {fingerprint, rationale})` | remembered false positives; kept across audits |
 | `(:WatchPhrase {phrase, severity, why, source, hits, rejected})` | the founder's watchlist and the starter list; kept across audits; `rejected` counts how often its matches were judged harmless |
@@ -77,6 +81,7 @@ No reader is perfect, so the design is to fail loudly, never silently:
 | Figures must be written in the quote | misread amounts and days (a real run turned "EUR 12,000 per year" into €144,000); a removed figure sends its section to the founder |
 | "Data leaves the EU" must be shown in the quote | clauses filed under the wrong category (HTTPS, logging, access control on a real DPA) |
 | Offline rules next to the model (hybrid) | clauses the model skipped |
+| "In plain words" figures and places checked against the clause | an AI explanation that states a figure or country the contract does not (one retry, then hidden with the reason; the verbatim quote is always shown) |
 | Watchlist, matched exactly on every sentence | known money-trap wording, whatever the model did |
 | Uncovered money sections | everything mentioning fees, penalties, notice or liability that no rule covered: listed, and must be confirmed as read |
 | Audit health banner | files not read (scans, broken files), model failures, dropped clauses, corrected figures |

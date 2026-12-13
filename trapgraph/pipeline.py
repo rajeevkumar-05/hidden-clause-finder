@@ -10,6 +10,7 @@ from .chunker import load_pack
 from .extract import extract_documents
 from .graph import TrapGraph
 from . import watchlist as wl
+from .explain import explain_all
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_PACK = ROOT / "data" / "founder_contract_pack"
@@ -39,8 +40,18 @@ def _health(skipped: list, usage) -> list[str]:
     return out
 
 
+def _plain_summary(g: TrapGraph, usage) -> dict:
+    if usage is None:
+        return {"written": 0, "note": "No AI model used, so findings have no plain-words summary."}
+    st = [f["plain_status"] for f in g.findings()]
+    return {"written": st.count("ok"), "hidden_failed_check": st.count("hidden"), "failed": st.count("failed"),
+            **usage.as_dict()}
+
+
 def run_audit(g: TrapGraph, pack=DEFAULT_PACK, extractor: str = "ollama", posture: dict | None = None,
-              use_cache: bool = True, progress=None) -> dict:
+              use_cache: bool = True, progress=None, explain: bool = True) -> dict:
+    """progress(i, n, name, stage) with stage "reading" or "explaining". explain=False skips the
+    'In plain words' summaries (the evaluation measures extraction only)."""
     timings = {}
     t = time.perf_counter()
     skipped: list = []
@@ -52,7 +63,8 @@ def run_audit(g: TrapGraph, pack=DEFAULT_PACK, extractor: str = "ollama", postur
     # The AI reader is shown the founder's own phrases (to catch reworded versions); the starter list
     # is matched exactly, which keeps the model's prompt short.
     mine = [w for w in watch if w.get("source") != "starter"]
-    extracted, usage = extract_documents(docs, extractor, use_cache=use_cache, progress=progress, watch=mine)
+    reading = (lambda i, n, name: progress(i, n, name, "reading")) if progress else None
+    extracted, usage = extract_documents(docs, extractor, use_cache=use_cache, progress=reading, watch=mine)
     timings["extraction_s"] = time.perf_counter() - t
 
     # Safety net 1: exact watchlist matches, whichever reader was used.
@@ -86,6 +98,13 @@ def run_audit(g: TrapGraph, pack=DEFAULT_PACK, extractor: str = "ollama", postur
     money = wl.uncovered_money_sections(docs, covered)
     g.record_money_sections(money)
     timings["rules_s"] = time.perf_counter() - t
+
+    # 'In plain words': the AI model explains each flagged clause; every figure and place it names is checked.
+    plain = None
+    if explain:
+        t = time.perf_counter()
+        plain = explain_all(g, extractor, use_cache=use_cache, progress=progress)
+        timings["plain_words_s"] = time.perf_counter() - t
     timings["total_s"] = sum(timings.values())
 
     report = {
@@ -98,6 +117,7 @@ def run_audit(g: TrapGraph, pack=DEFAULT_PACK, extractor: str = "ollama", postur
         "money_sections_to_review": len(money),
         "health": _health(skipped, usage),
         "extractor": usage.as_dict(),
+        "plain_words": _plain_summary(g, plain),
         "timings_measured": {k: round(v, 2) for k, v in timings.items()},
         "graph": g.stats(),
         "posture": g.posture(),

@@ -49,7 +49,7 @@ def main(argv=None) -> int:
         if args.cmd == "audit":
             from .pipeline import run_audit
             r = run_audit(g, args.pack, args.extractor, use_cache=not args.no_cache,
-                          progress=lambda i, n, name: print(f"  reading {i + 1}/{n}: {name}"))
+                          progress=lambda i, n, name, stage: print(f"  {stage} {i + 1}/{n}: {name}"))
             print(f"\n{r['graph']['findings']} findings from {r['documents']} documents "
                   f"in {r['timings_measured']['total_s']}s. Review them in the app or with `findings`.")
         elif args.cmd == "findings":

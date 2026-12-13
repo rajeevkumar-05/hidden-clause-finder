@@ -9,7 +9,7 @@ Schema (single `neo4j` namespace):
   (:Party)-[:SHARES_DATA_WITH {data_type, restriction}]->(:Party)
   (:Clause)-[:CONTRADICTS {rule, severity, reason}]->(:Clause)
   (:Clause)-[:BREACHES {reason}]->(:RiskThreshold)
-  (:Finding)-[:FLAGS {role}]->(:Clause)
+  (:Finding)-[:FLAGS {role}]->(:Clause)    -- Finding.plain: checked 'In plain words' summary by the AI model
   (:Finding)-[:EVALUATED_BY]->(:HumanDecision)<-[:EVALUATED_BY]-(:Clause)
   (:Override {fingerprint, rationale})   -- remembered false positives, survive re-audits
   (:WatchPhrase {id, phrase, severity, why, source, rejected})  -- the founder's watchlist, survives re-audits
@@ -448,13 +448,21 @@ class TrapGraph:
                {"f": fid, "hid": f"D-{n + 1:03d}", "status": status, "r": rationale, "at": _now(),
                 "by": decided_by, "carried": carried})
 
+    def set_plain(self, finding_id: str, r: dict):
+        """Store the checked 'In plain words' summary (or why there is none) on a finding."""
+        self.q("""MATCH (f:Finding {id: $id}) SET f.plain = $p, f.plain_status = $s, f.plain_note = $n,
+                  f.plain_model = $m""",
+               {"id": finding_id, "p": r.get("plain", ""), "s": r.get("status", ""), "n": r.get("note", ""),
+                "m": r.get("model", "")})
+
     # ------------------------------------------------------------------ read models
 
     def findings(self) -> list[dict]:
         out = []
         for r in self.q("MATCH (f:Finding) RETURN properties(f) AS f ORDER BY f.id"):
             f = r["f"]
-            for k, default in (("exposure_eur", None), ("exposure_note", ""), ("detail", ""), ("chain", [])):
+            for k, default in (("exposure_eur", None), ("exposure_note", ""), ("detail", ""), ("chain", []),
+                               ("plain", ""), ("plain_status", ""), ("plain_note", ""), ("plain_model", "")):
                 f.setdefault(k, default)   # Relate does not store null properties
             f["clauses"] = self.q("""
                 MATCH (fd:Finding {id: $id})-[e:FLAGS]->(c:Clause)<-[:CONTAINS]-(d:Document)

@@ -96,8 +96,9 @@ WORD_NUMBERS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, 
                 "hundred": 100, "one hundred twenty": 120, "one hundred eighty": 180}
 
 
-def numbers_in(text: str) -> list[float]:
-    """Every number written in the text: `EUR 12,000`, `1.5 million`, `9%`, `thirty (30) days`, `sixty days`."""
+def numbers_in(text: str, words: bool = True) -> list[float]:
+    """Every number written in the text: `EUR 12,000`, `1.5 million`, `9%`, `thirty (30) days`, `sixty days`.
+    words=False skips numbers spelled as words (for checking text we generate, where "one" is rarely a figure)."""
     out = []
     for m in re.finditer(r"(\d{1,3}(?:[ ,.]\d{3})+|\d+)(?:[.,](\d{1,2}))?(\s*(?:million|m\b|k\b))?", text, re.I):
         whole = float(re.sub(r"[ ,.]", "", m.group(1)))
@@ -105,6 +106,8 @@ def numbers_in(text: str) -> list[float]:
             whole += float("0." + m.group(2))
         unit = (m.group(3) or "").strip().lower()
         out.append(whole * (1e6 if unit in ("million", "m") else 1e3 if unit == "k" else 1))
+    if not words:
+        return out
     low = text.lower()
     out += [v for w, v in WORD_NUMBERS.items() if re.search(rf"\b{w}\b", low)]
     return out
