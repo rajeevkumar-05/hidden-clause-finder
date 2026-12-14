@@ -38,6 +38,26 @@ Scored from the tester's own account straight after the review (no written list 
 
 The misses are the cross-document ones, where a vendor clause only matters next to a promise in another document. That is the part the graph rules do.
 
+## Test B so far: a first-time user installs and runs it (14 Dec)
+
+Tester: someone outside the team, who had never seen the app, following only the README guide on their own laptop.
+They had only the step-by-step guide (install, clone, setup, start, run an audit) and no other help.
+
+| Step | Result | Status |
+|---|---|---|
+| Install check, clone, setup (model already downloaded), start the app | **~15 min** | MEASURED by the tester |
+| First audit of the sample pack, fresh read, default hybrid reader (`qwen3:8b` + rules) including plain-words summaries | **985 s ≈ 16 min**, 11 model calls, 18,384 tokens, 10 findings | MEASURED by the app (*Audit activity* on the Overview page) |
+| Hints needed | 2 (below) | MEASURED |
+
+Where the tester got stuck, and what we changed:
+
+| Problem | Cause | Fix |
+|---|---|---|
+| `.\start.ps1` refused: "running scripts is disabled on this system" | Windows blocks PowerShell scripts by default; setup worked only because it was started with `-ExecutionPolicy Bypass` | README, the setup's closing message and the test guide now use `powershell -ExecutionPolicy Bypass -File start.ps1` |
+| Red "storage locked" error while the audit was running | The audit held the database for the whole AI read, so any click during it crashed the page | The audit now runs in the background with a progress page; the database is only held for the seconds it takes to save; a busy database shows a plain message with "Try again" |
+
+Still to measure: the time to review and decide every finding, and until the redline draft unlocks (the founder's part of "after").
+
 ## After: agent plus founder review
 
 | Step | Time | Status |
@@ -45,6 +65,7 @@ The misses are the cross-document ones, where a vendor clause only matters next 
 | Set risk posture | ~1 min | ESTIMATED |
 | Agent run, offline rules reader (i5-12450H laptop, 16 GB RAM, no GPU) | 0.3 s | MEASURED (`out/run_report.json`) |
 | Agent run, default hybrid reader (`qwen3:8b` + rules), first read | 541 s ≈ 9 min (model alone: 523–560 s over 3 runs) | MEASURED, same laptop (`docs/EVALUATION.md`) |
+| Agent run, first read during Test B, with plain-words summaries | 985 s ≈ 16 min (11 calls, 18,384 tokens) | MEASURED, 14 Dec, same kind of laptop (runs in the background) |
 | Agent run, any later re-run of the same contracts | a few seconds | MEASURED (saved readings) |
 | Founder reviews the findings (10 on the sample pack, 2 of them watchlist matches) and decides | TODO (expect 8-12 min) | MEASURED with stopwatch |
 | Edit and send the redline draft | TODO (expect 5 min) | MEASURED with stopwatch |
