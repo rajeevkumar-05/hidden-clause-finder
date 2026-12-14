@@ -10,18 +10,33 @@ Every number below is labelled **MEASURED** or **ESTIMATED**. Replace the `TODO`
 
 ## Before: manual review
 
-Method: one team member who has not seen the answer key reviews the pack with a stopwatch. They list every conflict between the vendor contracts and the two internal documents, then draft change-request emails.
+Method: one team member reviewed the pack with a stopwatch (14 Dec), with no AI tools, cross-checking every vendor contract against the two internal documents. **Caveat:** the tester is on the team and had already seen the app during development, so knew roughly where the traps were. A founder seeing these contracts for the first time would likely be slower.
 
 | Step | Time | Status |
 |---|---|---|
-| Read 2 internal documents and note every promise | TODO | MEASURED |
-| Read 4 vendor contracts | TODO | MEASURED |
-| Cross-check each vendor against each promise (4 × 5 checks) | TODO | MEASURED |
-| Draft change-request emails | TODO | MEASURED |
-| **Total** | **TODO** | MEASURED |
-| Traps found out of 7 | TODO | MEASURED |
+| Read 2 internal documents and 4 vendor contracts (timed together) | **6 min** | MEASURED (14 Dec, Test A) |
+| Cross-check each vendor against each promise (4 × 5 checks) | **20 min** | MEASURED (14 Dec, Test A) |
+| Draft change-request emails to the vendors | ~20 min or more | ESTIMATED by the tester after the cross-check, not timed |
+| **Total** | **26 min measured + ~20 min estimated ≈ 46 min** | MIXED: reading and cross-check MEASURED, emails ESTIMATED |
+| Traps found out of 7 | **2 clearly, 1 partly** | MEASURED, scored against `data/answer_key.json` (see below) |
 
-Reference estimate until measured: **60-90 min** for a careful first pass, plus 20-30 min for emails. That is **80-120 min** in total (ESTIMATED). Reading 1,150 words takes only about 6 min at 200 words per minute. The time goes on cross-referencing: 4 vendors × 5 promise types = 20 checks, several of which need two sections or two documents read together. The Pipeloop fee and its renewal clause are an example.
+Our estimate before measuring was 80-120 min; the measured review was faster, so we use the measured figure. As expected, reading was the small part (6 min) and cross-referencing the large part (20 min): 4 vendors × 5 promise types = 20 checks, several of which need two sections or two documents read together (the Pipeloop fee and its renewal clause, for example).
+
+### What the manual review found
+
+Scored from the tester's own account straight after the review (no written list was kept; the tester said they also noticed "some more" issues that were not named, so these are not counted).
+
+| Planted trap (answer key) | Manual review |
+|---|---|
+| Quillnote §4.2: client data used to train Meridian's models | Found |
+| Pipeloop §3.2: auto-renewal, 60 days' notice, above the €1,500 limit | Found the 60-day notice, but recalled the amount as about €60,000; the contract says EUR 12,000 a year (the app's exposure is €13,080 with the 9% increase) |
+| Stratocast §5.2: backups in the US, against the EU-only promise | Partly: "some issues" noticed, but not named |
+| Quillnote §6.1: US sub-processor, against the EU-only promise | Missed |
+| Quillnote §6.2: 10 days' sub-processor notice, against the 30 days promised to the client | Missed |
+| Canvasly §4.1: licence over content, against the client owning deliverables | Missed |
+| Canvasly §4.2: usage data used for AI features, against the no-AI-training promise | Missed |
+
+The misses are the cross-document ones, where a vendor clause only matters next to a promise in another document. That is the part the graph rules do.
 
 ## After: agent plus founder review
 
@@ -39,11 +54,11 @@ Reference estimate until measured: **60-90 min** for a careful first pass, plus 
 
 | | Manual | With agent |
 |---|---|---|
-| Time | TODO | TODO |
-| Traps found | TODO / 7 | TODO / 7 (see EVALUATION.md) |
+| Time | ≈ 46 min (26 measured + ~20 estimated) | TODO (Test B) |
+| Traps found | 2 clearly + 1 partly / 7 | 7 / 7 with the default hybrid reader (EVALUATION.md) |
 | Saving | | TODO min (TODO %) |
 
-Projected: if the estimates hold (100 min manual against about 20 min with the agent), that is about 80 minutes saved per vendor-onboarding round. A seed-stage startup typically onboards several new tools each quarter. Label this projection ESTIMATED.
+Projected: if the founder's review in the app takes about 15-20 min as expected (Test B will measure it), the saving is about 25-30 min per vendor-onboarding round on this short pack. Most of the cross-referencing time scales with contract length: the pack is about 1,150 words, while one real data processing agreement (HubSpot, see EVALUATION.md) is 8,200 words on its own, which the agent reads unattended. Label this projection ESTIMATED.
 
 ## How to measure the agent time
 
