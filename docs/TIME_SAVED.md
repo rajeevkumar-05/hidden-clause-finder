@@ -4,7 +4,7 @@
 
 **Benchmark:** the 6-document Founder Contract Pack (about 1,150 words: 2 internal documents and 4 vendor contracts, with 7 planted findings).
 
-Every number below is labelled **MEASURED** or **ESTIMATED**. Replace the `TODO` cells with your own stopwatch results before submitting.
+Every number below is labelled **MEASURED**, **ESTIMATED** or **CALCULATED**.
 
 **How to measure:** follow [TESTING_PROTOCOL.md](TESTING_PROTOCOL.md). Test A times a manual review; Test B times an outside person using the app unaided.
 
@@ -38,7 +38,7 @@ Scored from the tester's own account straight after the review (no written list 
 
 The misses are the cross-document ones, where a vendor clause only matters next to a promise in another document. That is the part the graph rules do.
 
-## Test B so far: a first-time user installs and runs it (14 Dec)
+## Test B: a first-time user installs and uses the app (14 Dec)
 
 Tester: someone outside the team, who had never seen the app, following only the README guide on their own laptop.
 They had only the step-by-step guide (install, clone, setup, start, run an audit) and no other help.
@@ -56,7 +56,19 @@ Where the tester got stuck, and what we changed:
 | `.\start.ps1` refused: "running scripts is disabled on this system" | Windows blocks PowerShell scripts by default; setup worked only because it was started with `-ExecutionPolicy Bypass` | README, the setup's closing message and the test guide now use `powershell -ExecutionPolicy Bypass -File start.ps1` |
 | Red "storage locked" error while the audit was running | The audit held the database for the whole AI read, so any click during it crashed the page | The audit now runs in the background with a progress page; the database is only held for the seconds it takes to save; a busy database shows a plain message with "Try again" |
 
-Still to measure: the time to review and decide every finding, and until the redline draft unlocks (the founder's part of "after").
+### Test B: application-assisted review
+
+After setup, the same tester used the app to review the findings and work through the redline draft.
+
+| Step | Result | Status |
+|---|---|---|
+| Application-assisted process: reviewing the findings and the redline draft workflow, timed as one block | **~20 min** | MEASURED (approximate, one combined duration) |
+
+**What the ~20 min includes:** the overall application-assisted process, including reviewing the findings and the redline draft workflow. **What it does not include:** the one-off setup (~15 min above), which a founder does once, not for every vendor round.
+
+**Not recorded separately:** only the combined duration was captured. The individual phases of the Test B protocol (time to decide every finding, time until the redline draft unlocked, time to edit and send the draft) were not timed on their own, so they are not reported. Whether the tester's ~20 min overlaps the 16-minute first AI read above, which runs unattended in the background, was also not recorded. If the two were added end to end, the "after" time would be about 36 min and the saving about 10 min (≈ 22%); we report the recorded ~20 min as the result and note this here.
+
+Not recorded: a quote from the tester.
 
 ## After: agent plus founder review
 
@@ -67,19 +79,20 @@ Still to measure: the time to review and decide every finding, and until the red
 | Agent run, default hybrid reader (`qwen3:8b` + rules), first read | 541 s ≈ 9 min (model alone: 523–560 s over 3 runs) | MEASURED, same laptop (`docs/EVALUATION.md`) |
 | Agent run, first read during Test B, with plain-words summaries | 985 s ≈ 16 min (11 calls, 18,384 tokens) | MEASURED, 14 Dec, same kind of laptop (runs in the background) |
 | Agent run, any later re-run of the same contracts | a few seconds | MEASURED (saved readings) |
-| Founder reviews the findings (10 on the sample pack, 2 of them watchlist matches) and decides | TODO (expect 8-12 min) | MEASURED with stopwatch |
-| Edit and send the redline draft | TODO (expect 5 min) | MEASURED with stopwatch |
-| **Total** | **TODO** | |
+| Founder reviews the findings (10 on the sample pack, 2 of them watchlist matches), decides, and works through the redline draft | **~20 min**, one combined duration (phases not timed separately) | MEASURED (Test B, 14 Dec) |
+| **Total, application-assisted process** | **~20 min** | MEASURED (Test B) |
 
 ## Result
 
 | | Manual | With agent |
 |---|---|---|
-| Time | ≈ 46 min (26 measured + ~20 estimated) | TODO (Test B) |
+| Time | ≈ 46 min (26 measured + ~20 estimated) | ~20 min (MEASURED, Test B, combined duration) |
 | Traps found | 2 clearly + 1 partly / 7 | 7 / 7 with the default hybrid reader (EVALUATION.md) |
-| Saving | | TODO min (TODO %) |
+| Saving | | **~26 min (≈ 56.5%)**: CALCULATED, 46 − 20 = 26; 26 ÷ 46 × 100 ≈ 56.5% |
 
-Projected: if the founder's review in the app takes about 15-20 min as expected (Test B will measure it), the saving is about 25-30 min per vendor-onboarding round on this short pack. Most of the cross-referencing time scales with contract length: the pack is about 1,150 words, while one real data processing agreement (HubSpot, see EVALUATION.md) is 8,200 words on its own, which the agent reads unattended. Label this projection ESTIMATED.
+**How to read this result:** it comes from one completed test on this short pack, not a guaranteed saving for every user. One tester per test is a small sample, and the two tests had different testers (Test A: a team member who had seen the app; Test B: an outside first-time user). The 46-min baseline is itself partly estimated (26 min measured + ~20 min estimated for the emails), so the saving inherits that estimate. The app does not guarantee legal correctness: the founder still reviews and decides every finding.
+
+Projected (ESTIMATED): the saving should grow with contract length, because most of the manual time is cross-referencing: the pack is about 1,150 words, while one real data processing agreement (HubSpot, see EVALUATION.md) is 8,200 words on its own, which the agent reads unattended.
 
 ## How to measure the agent time
 

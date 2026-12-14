@@ -97,7 +97,7 @@ TODO: 2–4 names and roles.
 ### Required sections (link or paste from the repo)
 
 - **AI Disclosure:** `docs/AI_DISCLOSURE.md`. Runtime: Qwen3 open weights via Ollama (free, local), optional Groq free tier, or no model. Built with the help of Claude Code (Anthropic) for code, tests and docs, and Google Stitch for the interface design. TODO: add any other AI tool a teammate used, or delete this TODO.
-- **Time-Saved Report:** `docs/TIME_SAVED.md`. Manual review (measured, Test A): 6 min reading + 20 min cross-checking, plus ~20 min estimated for emails, and 2 of 7 traps found clearly, 1 partly. TODO: the timed founder review in the app (Test B) and the resulting saving.
+- **Time-Saved Report:** `docs/TIME_SAVED.md`. Manual review (measured, Test A): 6 min reading + 20 min cross-checking, plus ~20 min estimated for emails, and 2 of 7 traps found clearly, 1 partly. With the app (Test B, one outside first-time user, 14 Dec): **~20 min** for the application-assisted process, reviewing the findings and the redline draft workflow (one combined duration). That is **~26 min saved, about 56.5% less review time** than the 46-min manual baseline (calculated: 46 − 20 = 26; 26 ÷ 46 ≈ 56.5%), from one test on a short pack, not a guarantee.
 - **Human Judgment:** `docs/HUMAN_JUDGMENT.md`
 - **Responsible AI:** `docs/RESPONSIBLE_AI.md`
 - **Architecture diagram:** `docs/img/architecture.png` (also drawn in `docs/ARCHITECTURE.md`)
