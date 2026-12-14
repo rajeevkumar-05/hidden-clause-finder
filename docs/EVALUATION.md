@@ -12,7 +12,7 @@
 | **Hybrid** `qwen3:8b` + offline rules (default) | 83% | 97% | 7/7 | 6 (0 retries) | 8,536 | 541 s | MEASURED, fresh run, same laptop, 3 Dec 2026 (81% then); 83% after the 13 Dec quote checks below, same saved model output. Rules part is optimistic |
 | Ollama `qwen3:4b` | 77% | 87% | 6/7 (missed the US sub-processor, Quillnote §6.1) | 9 (3 retries) | 16,600 | 599 s | MEASURED, fresh run, same laptop, 13 Dec 2026 (`out/eval_ollama_4b.txt`) |
 | **Hybrid** `qwen3:4b` + offline rules | 79% | 97% | 7/7 | same readings | same | 599 s first read; 2.6 s re-run | MEASURED, 13 Dec 2026 (`out/eval_hybrid_4b.txt`). The default on laptops with less than ~15 GB usable RAM |
-| Groq `openai/gpt-oss-20b` | TODO | TODO | TODO | TODO | TODO | TODO | |
+| Groq `openai/gpt-oss-20b` | — | — | — | — | — | — | NOT MEASURED. Optional reader for public or synthetic documents; the team chose to keep the local model as the default and did not run it |
 
 Pick the default model from this table, not by opinion.
 

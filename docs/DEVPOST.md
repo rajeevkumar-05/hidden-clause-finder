@@ -53,7 +53,8 @@ Early-stage founders sign SaaS terms, data processing agreements and client cont
 
 - **Synthetic benchmark:** 6 contracts for a fictional French startup with 7 planted traps, plus one harmless clause the agent flags on purpose so the founder can reject it. The default hybrid reader finds **7 of 7 traps** (clause precision 83%, recall 97%). The model alone found 5–6 of 7 over three runs, which is why the rules safety net is the default. On the smaller `qwen3:4b` that 8 GB laptops get, the model alone found 6 of 7 and the hybrid reader again 7 of 7.
 - **A real contract:** HubSpot's public Data Processing Agreement (about 8,200 words), saved from its web page. The model's raw output was noisy: 14 "data can leave the EU" findings for one vendor, half with no evidence. After we required quotes to show the claim and grouped findings per vendor, it became **one finding** (HubSpot "may access and Process Customer Personal Data on a global basis") with six supporting clauses. Two clauses with unconfirmed figures went to the founder's reading list.
-- **Time:** about 9 minutes for the six-contract pack and 26 minutes for the HubSpot DPA on a CPU-only laptop (i5-12450H, 16 GB RAM). Re-runs take seconds.
+- **Against a manual review:** a teammate checked the same six contracts by hand with a stopwatch: 26 minutes measured for reading and cross-checking, and only **2 of 7 traps** found clearly (1 more partly). Every miss was a cross-document trap: a vendor clause that only matters next to a promise in another document. The teammate had seen the app before, so a first-time founder would likely do worse.
+- **Time:** a first read of the six-contract pack took 9–16 minutes in our measured runs (about 9 minutes of reading plus about 2 minutes of plain-words summaries; the slowest run took 985 s), and 26 minutes for the HubSpot DPA, on a CPU-only laptop (i5-12450H, 16 GB RAM). The audit runs in the background, and re-runs take seconds.
 
 ## Challenges we ran into
 
@@ -96,7 +97,7 @@ TODO: 2–4 names and roles.
 ### Required sections (link or paste from the repo)
 
 - **AI Disclosure:** `docs/AI_DISCLOSURE.md`. Runtime: Qwen3 open weights via Ollama (free, local), optional Groq free tier, or no model. Built with the help of Claude Code (Anthropic) for code, tests and docs, and Google Stitch for the interface design. TODO: add any other AI tool a teammate used, or delete this TODO.
-- **Time-Saved Report:** `docs/TIME_SAVED.md`. TODO: stopwatch timings of a manual review.
+- **Time-Saved Report:** `docs/TIME_SAVED.md`. Manual review (measured, Test A): 6 min reading + 20 min cross-checking, plus ~20 min estimated for emails, and 2 of 7 traps found clearly, 1 partly. TODO: the timed founder review in the app (Test B) and the resulting saving.
 - **Human Judgment:** `docs/HUMAN_JUDGMENT.md`
 - **Responsible AI:** `docs/RESPONSIBLE_AI.md`
 - **Architecture diagram:** `docs/img/architecture.png` (also drawn in `docs/ARCHITECTURE.md`)
