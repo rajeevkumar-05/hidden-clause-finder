@@ -64,6 +64,7 @@ def run_audit(g: TrapGraph, pack=DEFAULT_PACK, extractor: str = "ollama", postur
     # is matched exactly, which keeps the model's prompt short.
     mine = [w for w in watch if w.get("source") != "starter"]
     reading = (lambda i, n, name: progress(i, n, name, "reading")) if progress else None
+    g.release()          # the AI reading can take many minutes: do not block the app's pages meanwhile
     extracted, usage = extract_documents(docs, extractor, use_cache=use_cache, progress=reading, watch=mine)
     timings["extraction_s"] = time.perf_counter() - t
 
@@ -125,6 +126,7 @@ def run_audit(g: TrapGraph, pack=DEFAULT_PACK, extractor: str = "ollama", postur
     # Only the real (on-disk) graph owns out/run_report.json; tests and `eval` use in-memory graphs
     # and must not overwrite the report the app shows for the founder's last audit.
     if not getattr(g, "in_memory", False):
-        OUT.mkdir(exist_ok=True)
-        report_path().write_text(json.dumps(report, indent=2), encoding="utf-8")
+        rp = report_path()
+        rp.parent.mkdir(parents=True, exist_ok=True)
+        rp.write_text(json.dumps(report, indent=2), encoding="utf-8")
     return report

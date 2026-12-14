@@ -10,13 +10,15 @@ from __future__ import annotations
 import html
 import json
 import re
+import threading
+import time
 from datetime import datetime
 from pathlib import Path
 
 import streamlit as st
 
 from trapgraph.chunker import ROLES, SUPPORTED, guess_self, load_pack, read_tags, save_tags, scan_folder
-from trapgraph.graph import OPEN, TrapGraph
+from trapgraph.graph import OPEN, GraphBusy, TrapGraph
 from trapgraph.pipeline import DEFAULT_PACK, OUT, report_path, run_audit
 from trapgraph.redline import ASKS, GateClosed, build_redline
 from trapgraph.watchlist import SEVERITIES, count_hits
@@ -465,7 +467,74 @@ def save_founder_tags(folder: Path, me: str, infos: list, edited: list[dict]):
         save_tags(folder, me or tags["self"], tags["documents"])
 
 
+# ----------------------------------------------------------------------------- background audit
+
+@st.cache_resource
+def audit_job() -> dict:
+    """One audit at a time for this app. It runs on its own thread, so clicking around, changing page or
+    refreshing does not stop it, and a second 'Run audit' is refused instead of fighting over the database."""
+    return {"thread": None, "id": 0, "progress": None, "report": None, "error": None, "started": 0.0,
+            "shown": True}
+
+
+def audit_running(job: dict) -> bool:
+    return job["thread"] is not None and job["thread"].is_alive()
+
+
+def start_audit(job: dict, folder, extractor: str, posture: dict, use_cache: bool):
+    def progress(i, n, name, stage="reading"):
+        job["progress"] = (i, n, name, stage)
+
+    def work():
+        try:
+            with TrapGraph() as g:          # opened on this thread: Relate connections are thread-bound
+                job["report"] = run_audit(g, folder, extractor, posture, use_cache=use_cache, progress=progress)
+        except Exception as e:              # shown plainly on the Start page; never a stack trace
+            job["error"] = str(e)
+
+    job.update(id=job["id"] + 1, progress=None, report=None, error=None, started=time.time(), shown=False)
+    job["thread"] = threading.Thread(target=work, name="audit", daemon=True)
+    job["thread"].start()
+
+
+def audit_progress_text(job: dict) -> tuple[float, str]:
+    p = job["progress"]
+    mins, secs = divmod(int(time.time() - job["started"]), 60)
+    took = f"{mins} min {secs:02d} s" if mins else f"{secs} s"
+    if not p:
+        return 0.0, f"Starting… ({took})"
+    i, n, name, stage = p
+    what = f"Writing plain-words summaries: {name}" if stage == "explaining" else f"Reading {name}"
+    return i / max(n, 1), f"{what} ({i + 1}/{n}) · {took} so far"
+
+
+@st.fragment(run_every=1.5)
+def audit_progress_live():
+    """Refreshes only the progress bar; when the audit ends, reruns the page so its results open."""
+    job = audit_job()
+    if not audit_running(job):
+        st.rerun(scope="app")
+    frac, text = audit_progress_text(job)
+    st.progress(frac, text=text)
+
+
 def page_start():
+    job = audit_job()
+    if audit_running(job):
+        page_title("Audit running", "The AI model is reading your contracts on this computer.")
+        audit_progress_live()
+        st.info("You can open other pages while it runs; it keeps going. Results open here when it is done. "
+                "A first read with the local model takes about 1.5 minutes per document; saved readings take seconds.",
+                icon=":material/hourglass_top:")
+        st.stop()                           # nothing else on this page until the audit is done
+    if not job["shown"]:                    # an audit just finished: show its result once
+        job["shown"] = True
+        if job["error"]:
+            st.error(f"Audit could not run: {job['error']}")
+        else:
+            st.session_state["report"] = job["report"]
+            st.session_state.pop("sel", None)
+            st.switch_page(P_RESULTS)
     with TrapGraph() as g:
         saved = g.posture()
     if st.button("Back to overview", type="tertiary", icon=":material/arrow_back:"):
@@ -576,25 +645,18 @@ def page_start():
     if run:
         posture = {"max_auto_renew_eur": max_renew, "max_notice_days": max_notice,
                    "require_eu_residency": eu, "forbid_ai_training": ai, "require_ip_ownership": ip}
-        bar = st.progress(0.0, text="Reading contracts…")
-
-        def progress(i, n, name, stage="reading"):
-            if stage == "explaining":
-                bar.progress(i / n, text=f"Writing plain-words summaries: {name} ({i + 1}/{n})")
-            else:
-                bar.progress(i / n, text=f"Reading {name} ({i + 1}/{n})")
-
+        job = audit_job()
+        if audit_running(job):              # e.g. a second click, or another browser tab
+            st.warning("An audit is already running. Wait for it to finish; its progress shows on this page.")
+            st.stop()
         try:
             if edited is not None:
                 save_founder_tags(folder, me, infos, edited)
-            with TrapGraph() as g:
-                report = run_audit(g, folder, extractor, posture, use_cache=not fresh, progress=progress)
-            st.session_state["report"] = report
-            st.session_state.pop("sel", None)
-            st.switch_page(P_RESULTS)
-        except Exception as e:  # show the reason plainly; never a stack trace on stage
-            bar.empty()
-            st.error(f"Audit could not run: {e}")
+        except Exception as e:
+            st.error(f"Could not save the document tags: {e}")
+            st.stop()
+        start_audit(job, folder, extractor, posture, use_cache=not fresh)
+        st.rerun()
 
 
 def page_results():
@@ -1080,6 +1142,14 @@ with st.sidebar:
                 unsafe_allow_html=True)
     for p in PAGES:
         st.page_link(p)
+    if audit_running(audit_job()):
+        st.caption("⏳ " + audit_progress_text(audit_job())[1])
+        st.page_link(P_START, label="See audit progress", icon=":material/hourglass_top:")
     st.markdown('<div class="privacy"><b>Local privacy mode</b><div>With a local reader, contracts stay on your '
                 'device. Decision support, not legal advice.</div></div>', unsafe_allow_html=True)
-nav.run()
+try:
+    nav.run()
+except GraphBusy as e:                      # the database is held elsewhere for too long: say so, no stack trace
+    st.warning(str(e), icon=":material/hourglass_top:")
+    if st.button("Try again", type="primary"):
+        st.rerun()

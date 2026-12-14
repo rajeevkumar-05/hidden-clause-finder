@@ -54,24 +54,50 @@ def _now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+class GraphBusy(RuntimeError):
+    """The store is held by another connection for longer than we wait."""
+
+
+BUSY_MESSAGE = ("The contract database is busy: an audit is still saving its results, or another copy of "
+                "Hidden Clause Finder is open on this folder. Wait a moment and refresh the page; if it keeps "
+                "happening, close the other copy (its PowerShell window).")
+
+
 class TrapGraph:
-    def __init__(self, store: str | Path = DEFAULT_STORE):
-        self.in_memory = str(store) == ":memory:"
+    def __init__(self, store: str | Path = DEFAULT_STORE, wait_s: float = 10):
+        self.store = str(store)
+        self.in_memory = self.store == ":memory:"
         if not self.in_memory:
             Path(store).parent.mkdir(parents=True, exist_ok=True)
-        # Relate allows one writer per store. In the app, a page refresh can start while the previous one is
-        # still closing its connection, so wait briefly for the lock instead of failing on the first try.
-        for attempt in range(40):
+        self.conn = None
+        self._connect(wait_s)
+
+    def _connect(self, wait_s: float):
+        # Relate allows one writer per store. A page refresh can start while another connection is still open,
+        # so wait for the lock instead of failing on the first try. Long model work never holds it (release()).
+        deadline = time.monotonic() + wait_s
+        while True:
             try:
-                self.conn = relate.connect(str(store))
-                break
+                self.conn = relate.connect(self.store)
+                return
             except relate.exceptions.OperationalError as e:
-                if "locked" not in str(e) or attempt == 39:
+                if "locked" not in str(e):
                     raise
+                if time.monotonic() >= deadline:
+                    raise GraphBusy(BUSY_MESSAGE) from e
                 time.sleep(0.25)
 
+    def release(self):
+        """Let go of the store during long work (AI model calls), so pages and decisions are not blocked.
+        The next query reconnects. No-op for an in-memory graph, which would lose its data."""
+        if not self.in_memory and self.conn is not None:
+            self.conn.close()
+            self.conn = None
+
     def close(self):
-        self.conn.close()
+        if self.conn is not None:
+            self.conn.close()
+            self.conn = None
 
     def __enter__(self):
         return self
@@ -80,6 +106,8 @@ class TrapGraph:
         self.close()
 
     def q(self, cypher: str, params: dict | None = None) -> list[dict]:
+        if self.conn is None:              # released during model work: take the store back (pages hold it briefly)
+            self._connect(120)
         return [r.data() for r in self.conn.execute(cypher, params or {})]
 
     # ------------------------------------------------------------------ build

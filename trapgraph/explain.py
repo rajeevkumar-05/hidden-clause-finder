@@ -172,8 +172,12 @@ def explain_all(g, kind: str, use_cache: bool = True, progress=None) -> Usage | 
         return None
     usage = Usage(backend=kind, model=backend.model)
     findings, us = g.findings(), founder_company(g)
+    g.release()          # model calls can take minutes: do not hold the database meanwhile
+    results = {}
     for i, f in enumerate(findings):
         if progress:
             progress(i, len(findings), f["id"], "explaining")
-        g.set_plain(f["id"], explain_finding(f, backend, usage, use_cache, us))
+        results[f["id"]] = explain_finding(f, backend, usage, use_cache, us)
+    for fid, r in results.items():
+        g.set_plain(fid, r)
     return usage
