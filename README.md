@@ -44,7 +44,7 @@ cd hidden-clause-finder
 **Windows (PowerShell)**
 ```powershell
 powershell -ExecutionPolicy Bypass -File setup.ps1
-.\start.ps1
+powershell -ExecutionPolicy Bypass -File start.ps1
 ```
 
 **macOS / Linux**

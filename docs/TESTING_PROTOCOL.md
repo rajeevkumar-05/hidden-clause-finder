@@ -50,7 +50,7 @@ stopwatch (phone), paper or a blank document. No AI tools, no search engine.
 **Tester:** someone outside the team, ideally a founder or non-technical person. Not the person from Test A
 (they would already know the traps).
 
-**Setup by the team before the tester arrives:** the app installed and running (`.\start.ps1`), Ollama
+**Setup by the team before the tester arrives:** the app installed and running (`powershell -ExecutionPolicy Bypass -File start.ps1`), Ollama
 running, the sample pack's model readings already saved (run one audit beforehand), and a **fresh demo
 database** so the tester sees a first-time screen:
 

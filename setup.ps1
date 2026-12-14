@@ -15,7 +15,7 @@ if (-not $sysPy) {
 if (-not (Test-Path .venv)) { & $sysPy -m venv .venv }
 if (-not (Test-Path .\.venv\Scripts\python.exe)) { Write-Host "   Could not create .venv"; exit 1 }
 $py = ".\.venv\Scripts\python.exe"
-Write-Host "2/4 Installing dependencies (relate-db, streamlit)..."
+Write-Host "2/4 Installing dependencies (relate-db, streamlit, pypdf)..."
 & $py -m pip install --upgrade pip -q
 & $py -m pip install -r requirements.txt -q
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
@@ -25,4 +25,4 @@ if ((Get-Command ollama -ErrorAction SilentlyContinue) -and $model) { ollama pul
 else { Write-Host "   Skipped: install Ollama from https://ollama.com, then run: ollama pull $model" }
 Write-Host "4/4 Checking everything..."
 & $py -m trapgraph check
-Write-Host "`nStart the app with:  .\start.ps1"
+Write-Host "`nStart the app with:  powershell -ExecutionPolicy Bypass -File start.ps1"

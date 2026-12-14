@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 echo "1/4 Creating Python environment..."
 [ -d .venv ] || python3 -m venv .venv
 PY=.venv/bin/python
-echo "2/4 Installing dependencies (relate-db, streamlit)..."
+echo "2/4 Installing dependencies (relate-db, streamlit, pypdf)..."
 $PY -m pip install --upgrade pip -q
 $PY -m pip install -r requirements.txt -q
 [ -f .env ] || cp .env.example .env
