@@ -32,7 +32,8 @@ Re-runs reuse saved model readings: 0 calls and 0 tokens when the contracts and 
 | Claude Code (Anthropic), for the demo video | Claude Pro (paid subscription) | Wrote the video script with the team, filmed the real app screens on a separate demo database, and wrote the code for the animation, the music and the sound effects (synthesised in Python, no AI music model, no stock media). |
 | Kokoro-82M (open weights, Apache-2.0), run locally with `kokoro-onnx` | Open-weight, free, local | The voice-over of the demo video is an AI voice (`af_heart`). |
 | Whisper `base.en` (open weights, MIT), run locally with `faster-whisper` | Open-weight, free, local | Checked that the AI voice pronounces the script correctly. |
-| TODO: any other AI tool the team used to build, write or present the project (ChatGPT, Gemini, Copilot, Cursor, writing or translation tools, AI video/voice tools…) | free or paid | |
+
+The team used no other AI tools, free or paid, to build, write or present the project.
 
 Commits made with Claude Code carry a `Co-Authored-By: Claude` line, so the repository history shows which changes were AI-assisted.
 
