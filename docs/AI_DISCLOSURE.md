@@ -23,11 +23,16 @@ Re-runs reuse saved model readings: 0 calls and 0 tokens when the contracts and 
 
 ## 2. Development tools (used to build it, not at runtime)
 
-| Tool | Use |
-|---|---|
-| Claude Code (Anthropic), model Claude Opus 5.5 | Helped design the architecture, write code, tests, the synthetic contracts and documentation. Every output was reviewed by the team. |
-| Google Stitch (Google, AI UI design tool) | Generated the screen designs the app's interface follows (layout, colours, page structure). The Streamlit code implementing them was written with Claude Code. |
-| TODO: any other AI tool the team used to build, write or present the project (ChatGPT, Gemini, Copilot, Cursor, writing or translation tools, AI video/voice tools…), free or paid | |
+**Paid AI used for building, declared:** two team members used Claude on the paid Claude Pro plan. It was used only to build the project and its video. The agent itself never calls Claude, and running or testing it needs no paid plan.
+
+| Tool | Plan | Use |
+|---|---|---|
+| Claude Code (Anthropic), model Claude Opus 5.5 | Claude Pro (paid subscription), two team members | Helped design the architecture, write code, tests, the synthetic contracts and documentation. Every output was reviewed by the team. |
+| Google Stitch (Google, AI UI design tool) | Free plan | Generated the screen designs the app's interface follows (layout, colours, page structure). The Streamlit code implementing them was written with Claude Code. |
+| Claude Code (Anthropic), for the demo video | Claude Pro (paid subscription) | Wrote the video script with the team, filmed the real app screens on a separate demo database, and wrote the code for the animation, the music and the sound effects (synthesised in Python, no AI music model, no stock media). |
+| Kokoro-82M (open weights, Apache-2.0), run locally with `kokoro-onnx` | Open-weight, free, local | The voice-over of the demo video is an AI voice (`af_heart`). |
+| Whisper `base.en` (open weights, MIT), run locally with `faster-whisper` | Open-weight, free, local | Checked that the AI voice pronounces the script correctly. |
+| TODO: any other AI tool the team used to build, write or present the project (ChatGPT, Gemini, Copilot, Cursor, writing or translation tools, AI video/voice tools…) | free or paid | |
 
 Commits made with Claude Code carry a `Co-Authored-By: Claude` line, so the repository history shows which changes were AI-assisted.
 

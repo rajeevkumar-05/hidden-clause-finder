@@ -45,7 +45,7 @@ Early-stage founders sign SaaS terms, data processing agreements and client cont
 - **Relate**, an embedded graph database, for documents, clauses, parties, data flows, findings and human decisions. The trap rules are Cypher queries, so every finding is a readable, repeatable path.
 - **AI-assisted building, declared:** Claude Code helped write the code, tests and docs; Google Stitch generated the interface designs. Every change was reviewed by the team.
 - **A validator** that enforces word-for-word quotes, figures written in the quote, and evidence for data-transfer claims.
-- **34 automated tests** and an evaluation script that scores the reader against a hand-written answer key.
+- **51 automated tests** and an evaluation script that scores the reader against a hand-written answer key.
 
 ![Architecture](https://raw.githubusercontent.com/rajeevkumar-05/hidden-clause-finder/main/docs/img/architecture.png)
 
@@ -96,7 +96,7 @@ TODO: 2–4 names and roles.
 
 ### Required sections (link or paste from the repo)
 
-- **AI Disclosure:** `docs/AI_DISCLOSURE.md`. Runtime: Qwen3 open weights via Ollama (free, local), optional Groq free tier, or no model. Built with the help of Claude Code (Anthropic) for code, tests and docs, and Google Stitch for the interface design. TODO: add any other AI tool a teammate used, or delete this TODO.
+- **AI Disclosure:** `docs/AI_DISCLOSURE.md`. Runtime: Qwen3 open weights via Ollama (free, local), optional Groq free tier, or no model. Built with the help of Claude Code (Anthropic, paid Claude Pro plan, two team members) for code, tests and docs, and Google Stitch (free plan) for the interface design. The paid plan was used only for building: the agent never calls Claude and runs on free models only. The demo video was made with Claude Code and has an AI voice-over (Kokoro-82M, open weights, run locally). TODO: add any other AI tool a teammate used, or delete this TODO.
 - **Time-Saved Report:** `docs/TIME_SAVED.md`. Manual review (measured, Test A): 6 min reading + 20 min cross-checking, plus ~20 min estimated for emails, and 2 of 7 traps found clearly, 1 partly. With the app (Test B, one outside first-time user, 14 Dec): **~20 min** for the application-assisted process, reviewing the findings and the redline draft workflow (one combined duration). That is **~26 min saved, about 56.5% less review time** than the 46-min manual baseline (calculated: 46 − 20 = 26; 26 ÷ 46 ≈ 56.5%), from one test on a short pack, not a guarantee.
 - **Human Judgment:** `docs/HUMAN_JUDGMENT.md`
 - **Responsible AI:** `docs/RESPONSIBLE_AI.md`
